@@ -1,0 +1,35 @@
+# Same host, same memory budget for both engines (see README, "Fairness").
+services:
+  mongo:
+    image: mongo:7.0                 # pin the exact tag you use and report it in the paper
+    container_name: bench-mongo
+    ports: ["27018:27017"]   # 27018 on the host so a locally installed MongoDB on 27017 cannot be hit by mistake
+    mem_limit: 2g
+    command: ["mongod", "--wiredTigerCacheSizeGB", "1"]
+    volumes: ["mongo_data:/data/db"]
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      retries: 30
+      start_period: 10s
+
+  neo4j:
+    image: neo4j:5-community         # pin the exact tag you use (e.g. 5.26.x) and report it
+    container_name: bench-neo4j
+    ports: ["7474:7474", "7687:7687"]
+    mem_limit: 2g
+    environment:
+      NEO4J_AUTH: neo4j/benchmark123
+      NEO4J_server_memory_heap_initial__size: 512M
+      NEO4J_server_memory_heap_max__size: 512M
+      NEO4J_server_memory_pagecache_size: 512M   # heap 512M + page cache 512M = 1G, matches WiredTiger cache
+    volumes: ["neo4j_data:/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p benchmark123 'RETURN 1' || exit 1"]
+      interval: 5s
+      retries: 40
+      start_period: 20s
+
+volumes:
+  mongo_data:
+  neo4j_data:
