@@ -78,3 +78,6 @@ MongoDB is published on host port **27018** (not 27017) so that a MongoDB instal
 used by accident. `bench_mongo.py` also verifies that it is connected to the `bench-mongo` container and stops otherwise.
 An earlier run that had accidentally connected to a locally installed MongoDB was discarded; all reported results
 come from the container-based runs after this fix.
+
+---
+*Verified by Fredrick Laurensius Aritonang & Jody Alfonso Siahaan.*
