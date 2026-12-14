@@ -12,3 +12,5 @@
 ## 2. Data Integrity & Reproducibility Verification
 - Verified that traverse_2hop (14,959 paths) and traverse_3hop (75,711 paths) returned identical counts across both engines before timing metrics were analyzed.
 - Confirmed isolation of Docker containers (mongo:7.0.50 on host port 27018 and neo4j:5.26.35-community) with equalized 1 GB cache limits (mem_limit: 2g).
+n---
+*Verified by Jody Alfonso Siahaan (JodySiahaan).*
